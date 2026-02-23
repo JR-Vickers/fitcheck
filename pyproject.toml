@@ -1,0 +1,15 @@
+[project]
+name = "fitcheck"
+version = "0.1.0"
+description = "AI-powered job application pipeline with Telegram bot interface"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.83.0",
+    "beautifulsoup4>=4.14.3",
+    "httpx>=0.28.1",
+    "pydantic>=2.12.5",
+    "python-dotenv>=1.2.1",
+    "python-telegram-bot>=22.6",
+    "reportlab>=4.4.10",
+]

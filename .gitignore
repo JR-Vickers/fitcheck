@@ -1,0 +1,26 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Environment / secrets
+.env
+.env.*
+
+# Database
+fitcheck.db
+
+# Generated resumes
+output/
+
+# uv
+uv.lock
+
+# docs
+master_resume.md
