@@ -18,6 +18,8 @@ from telegram.ext import (
     filters,
 )
 
+import anthropic
+
 from src import db
 from src.evaluation import evaluate_job, pre_filter_jobs
 from src.ingestion import extract_job_from_candidate, ingest_careers_page
@@ -317,7 +319,15 @@ async def _handle_generate_resume(query, context, session_key: str, job_id: str)
 
     await query.edit_message_text("Generating tailored resume\\.\\.\\.", parse_mode=ParseMode.MARKDOWN_V2)
 
-    md, pdf_path = await generate_and_render(target.job, target.evaluation)
+    try:
+        md, pdf_path = await generate_and_render(target.job, target.evaluation)
+    except anthropic.APIStatusError as e:
+        logger.error("Anthropic API error during resume generation: %s", e)
+        await query.edit_message_text(
+            f"Resume generation failed: API returned {e.status_code}. Try again in a minute.",
+            reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("Retry", callback_data=f"gen_resume:{job_id}")]]),
+        )
+        return None
 
     session.setdefault("resume_markdown", {})[job_id] = md
     SESSION[session_key] = session

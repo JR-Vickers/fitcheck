@@ -31,7 +31,7 @@ TAILOR_MODEL = "claude-opus-4-20250514"
 def _get_client() -> anthropic.AsyncAnthropic:
     global _CLIENT
     if _CLIENT is None:
-        _CLIENT = anthropic.AsyncAnthropic()
+        _CLIENT = anthropic.AsyncAnthropic(max_retries=5)
     return _CLIENT
 
 MASTER_RESUME_PATH = Path(__file__).parent.parent / "master_resume.md"
